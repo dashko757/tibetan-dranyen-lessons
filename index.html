@@ -242,51 +242,25 @@ footer {
  <circle cx="205" cy="169" r="10"/>
 </g>
 
-<!-- Long wooden neck -->
-<path d="M143 120 L143 455
- Q175 470 207 455 L207 120 Z"
- fill="url(#wood)" stroke="#e8c17b" stroke-width="4"/>
+<!-- Long wooden neck with diamond shoulders -->
+<path d="M148 120 L143 335 Q143 370 104 397 L138 452 L212 452 L246 397 Q207 370 207 335 L202 120 Z"
+ fill="url(#wood)" stroke="#e8c17b" stroke-width="4" stroke-linejoin="round"/>
 
-<path d="M147 124 L147 451
- Q175 465 203 451 L203 124 Z"
- fill="url(#woodgrain)" opacity=".8"
- pointer-events="none"/>
-
-<!-- Fingerboard -->
-<path d="M150 145 L150 445 L200 445 L200 145 Z"
- fill="#382218"/>
-
-<!-- Frets -->
-<g stroke="#d7b477" stroke-width="2">
- <path d="M150 205 H200"/>
- <path d="M150 255 H200"/>
- <path d="M150 305 H200"/>
- <path d="M150 355 H200"/>
- <path d="M150 405 H200"/>
+<!-- Flower sound holes -->
+<g fill="#1b0f0a">
+ <ellipse cx="170" cy="390" rx="2" ry="5" transform="rotate(-45 170 390)"/>
+ <ellipse cx="180" cy="390" rx="2" ry="5" transform="rotate(45 180 390)"/>
+ <ellipse cx="170" cy="400" rx="2" ry="5" transform="rotate(45 170 400)"/>
+ <ellipse cx="180" cy="400" rx="2" ry="5" transform="rotate(-45 180 400)"/>
 </g>
 
-<!-- Soundbox -->
-<ellipse cx="175" cy="520" rx="112" ry="105"
- fill="url(#body)" stroke="#e8c17b" stroke-width="7"/>
+<!-- Round skin drum body -->
+<ellipse cx="175" cy="525" rx="90" ry="95" fill="#efe3c6" stroke="#7a4a26" stroke-width="7"/>
+<ellipse cx="175" cy="525" rx="76" ry="81" fill="none" stroke="#d8c598" stroke-width="2"/>
+<path d="M110 460 A90 95 0 0 1 240 460" fill="none" stroke="#2a150c" stroke-width="6"/>
 
-<ellipse cx="175" cy="520" rx="106" ry="99"
- fill="url(#woodgrain)" opacity=".65"
- pointer-events="none"/>
-
-<ellipse cx="175" cy="520" rx="67" ry="65"
- fill="#4c2819" stroke="#d5a45e" stroke-width="5"/>
-
-<circle cx="175" cy="520" r="40"
- fill="#9b572a" stroke="#e7bf78" stroke-width="3"/>
-
-<path d="M150 520 Q175 490 200 520 Q175 550 150 520"
- fill="none" stroke="#e7bf78" stroke-width="3"/>
-
-<!-- Bridge -->
-<path d="M135 432 Q175 417 215 432
- L211 450 Q175 438 139 450 Z"
- fill="#e7c080"/>
-
+<!-- Small bridge -->
+<rect x="138" y="431" width="74" height="8" rx="3" fill="#6b3a1c"/>
 
 <!-- Three paired Dranyen courses: LA, RE, SO -->
 <g id="strings">
