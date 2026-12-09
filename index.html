@@ -220,35 +220,38 @@ footer{
 </footer>
 
 <script>
+
 let audio;
 
 async function playPair(freq,note){
  try{
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!audio) audio=new AC();
-  if(audio.state==="suspended") await audio.resume();
+  const AC = window.AudioContext || window.webkitAudioContext;
 
-  // Both strings in the pair sound together
+  if(!audio) audio = new AC();
+  if(audio.state === "suspended") await audio.resume();
+
+  // Play both strings together
   for(let i=0;i<2;i++){
-   const osc=audio.createOscillator();
-   const gain=audio.createGain();
+   const osc = audio.createOscillator();
+   const gain = audio.createGain();
 
-   osc.type="triangle";
-   osc.frequency.value=freq;
+   osc.type = "triangle";
+   osc.frequency.value = freq;
 
-   gain.gain.setValueAtTime(.10,audio.currentTime);
+   gain.gain.setValueAtTime(0.12,audio.currentTime);
    gain.gain.exponentialRampToValueAtTime(
-    .001,audio.currentTime+1
+    0.001,audio.currentTime+1.2
    );
 
    osc.connect(gain);
    gain.connect(audio.destination);
+
    osc.start();
-   osc.stop(audio.currentTime+1);
+   osc.stop(audio.currentTime+1.2);
   }
 
-  document.getElementById("status").textContent=
-   "Playing "+note+" — both strings together 🎵";
+  document.getElementById("status").textContent =
+   "Playing " + note + " 🎵";
 
   document.querySelectorAll(".string-pair").forEach(pair=>{
    pair.querySelectorAll(".string").forEach(s=>{
@@ -261,18 +264,16 @@ async function playPair(freq,note){
     .forEach(s=>s.classList.remove("active"));
   },700);
 
- }catch(e){
-  document.getElementById("status").textContent=
-   "Tap again to enable sound.";
+ }catch(error){
+  console.log(error);
+  document.getElementById("status").textContent =
+   "Please tap again to enable sound.";
  }
 }
 
 document.querySelectorAll(".string-pair").forEach(pair=>{
  pair.addEventListener("click",()=>{
-  const notes={LA:196,RE:262,SO:330};
+  const notes = {LA:196,RE:262,SO:330};
   playPair(notes[pair.dataset.note],pair.dataset.note);
  });
 });
-</script>
-</body>
-</html>
