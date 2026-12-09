@@ -3,181 +3,211 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tibetan Dranyen Academy</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #fffaf0;
-  color: #382719;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#fff8ed;color:#38251c;
+ font-family:Arial,sans-serif
 }
-header {
-  background: #762c26;
-  color: white;
-  padding: 22px 16px;
-  text-align: center;
+header{
+ background:#762c26;color:white;text-align:center;
+ padding:24px 12px
 }
-header h1 { margin: 5px 0; font-size: 27px; }
-header p { margin: 8px 0 0; }
-nav {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  padding: 14px 8px;
-  background: #f2dfbd;
-  flex-wrap: wrap;
+header h1{margin:5px;font-size:26px}
+nav{
+ display:flex;justify-content:center;gap:10px;
+ flex-wrap:wrap;padding:14px;background:#f0dfc3
 }
-button {
-  border: 0;
-  border-radius: 9px;
-  padding: 12px 17px;
-  background: #a74b35;
-  color: white;
-  font-size: 15px;
-  cursor: pointer;
+button{
+ border:0;border-radius:10px;padding:12px 17px;
+ background:#9b4832;color:white;font-size:15px;
+ cursor:pointer
 }
-.hero {
-  text-align: center;
-  padding: 45px 20px;
-  background: linear-gradient(145deg,#f5dfb9,#fff4df);
+.hero{text-align:center;padding:28px 15px}
+.hero h2{font-size:28px}
+section{padding:24px 15px;text-align:center}
+.instrument{
+ max-width:420px;margin:20px auto;
+ padding:22px 12px;border-radius:24px;
+ background:linear-gradient(120deg,#7b3e20,#c18a48,#79401f);
+ box-shadow:0 8px 20px #54331b55;
 }
-.hero h2 { font-size: 30px; margin: 0 0 14px; }
-.hero p { font-size: 17px; line-height: 1.6; }
-section { padding: 28px 18px; text-align: center; }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 16px;
-  max-width: 900px;
-  margin: auto;
+.instrument h3{color:white;margin-top:0}
+.neck{
+ width:82%;margin:auto;background:#452619;
+ border:5px solid #d5a45e;border-radius:12px;
+ padding:15px 5px
 }
-.card {
-  background: white;
-  border-radius: 15px;
-  padding: 23px;
-  box-shadow: 0 3px 12px #00000012;
+.strings{
+ display:flex;justify-content:space-around;
+ height:170px;gap:5px
 }
-.card h3 { color: #873a2e; }
-.strings {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
+.string{
+ flex:1;min-width:0;padding:0;
+ border-radius:4px;
+ background:linear-gradient(90deg,#c5a36b,#fff0c7,#b48b51);
+ color:#38251c;font-weight:bold;
+ border:1px solid #6c4a27;
+ transition:.15s
 }
-.string {
-  background: #8b542e;
-  min-width: 48px;
-  font-size: 19px;
+.string:active,.string.playing{
+ background:#fff1a1;transform:scale(1.06);
+ box-shadow:0 0 15px #fff4b0
 }
-footer {
-  text-align: center;
-  padding: 25px;
-  background: #762c26;
-  color: white;
+.bodyshape{
+ width:210px;height:135px;margin:12px auto 0;
+ border:7px solid #d5a45e;border-radius:48% 48% 42% 42%;
+ background:radial-gradient(ellipse,#e5b66d,#793e22);
+ display:flex;align-items:center;justify-content:center;
+ color:white;font-size:35px
 }
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:14px;max-width:850px;margin:auto
+}
+.card{
+ background:white;border-radius:14px;padding:20px;
+ box-shadow:0 3px 12px #00000012
+}
+.card h3{color:#873a2e}
+footer{
+ background:#762c26;color:white;text-align:center;padding:25px
+}
+#message{font-weight:bold;color:#873a2e;min-height:24px}
 </style>
 </head>
 <body>
 
 <header>
-  <div style="font-size:35px">🎸</div>
-  <h1>Tibetan Dranyen Academy</h1>
-  <p>Learn • Play • Celebrate Tibetan Music</p>
-  <p>སྒྲ་སྙན།</p>
+<div style="font-size:38px">🎸</div>
+<h1>Tibetan Dranyen Academy</h1>
+<p>Learn • Play • Celebrate Tibetan Music</p>
+<p>སྒྲ་སྙན།</p>
 </header>
 
 <nav>
-  <button onclick="setLanguage('en')">English</button>
-  <button onclick="setLanguage('bo')">བོད་ཡིག</button>
-  <button onclick="setLanguage('tr')">Transliteration</button>
+<button onclick="language('en')">English</button>
+<button onclick="language('bo')">བོད་ཡིག</button>
+<button onclick="language('tr')">Transliteration</button>
 </nav>
 
 <div class="hero">
-  <h2 id="welcome">Discover the Magic of Dranyen!</h2>
-  <p id="intro">Learn the beautiful traditional Tibetan instrument step by step. 
-  Start your musical journey today!</p>
-  <button onclick="document.getElementById('lessons').scrollIntoView({behavior:'smooth'})">
-    Start Learning →
-  </button>
+<h2 id="welcome">Discover the Dranyen!</h2>
+<p id="intro">Learn the beautiful traditional Tibetan instrument step by step.</p>
+<button onclick="document.getElementById('classroom').scrollIntoView({behavior:'smooth'})">
+Start playing 🎵
+</button>
 </div>
 
-<section>
-  <h2>🎵 Explore Your Dranyen</h2>
-  <p>Tap a string to hear a musical tone.</p>
-  <div class="strings">
-    <button class="string" onclick="playNote(196)">1</button>
-    <button class="string" onclick="playNote(220)">2</button>
-    <button class="string" onclick="playNote(262)">3</button>
-    <button class="string" onclick="playNote(294)">4</button>
-    <button class="string" onclick="playNote(330)">5</button>
-    <button class="string" onclick="playNote(392)">6</button>
-  </div>
-  <p><small>Demo tones only – we will add authentic Dranyen sounds later.</small></p>
+<section id="classroom">
+<h2>🎸 Your Virtual Dranyen</h2>
+<p>Touch any string to hear a demonstration note.</p>
+
+<div class="instrument">
+<h3>སྒྲ་སྙན། DRANYEN</h3>
+<div class="neck">
+<div class="strings">
+<button class="string" onclick="play(196,0)">1</button>
+<button class="string" onclick="play(220,1)">2</button>
+<button class="string" onclick="play(262,2)">3</button>
+<button class="string" onclick="play(294,3)">4</button>
+<button class="string" onclick="play(330,4)">5</button>
+<button class="string" onclick="play(392,5)">6</button>
+</div>
+</div>
+<div class="bodyshape">✺</div>
+</div>
+
+<p id="message">Choose a string to begin!</p>
+<p><small>These are demonstration tones, not verified traditional Dranyen tuning.</small></p>
 </section>
 
-<section id="lessons">
-  <h2>Our Learning Journey</h2>
-  <div class="cards">
-    <div class="card">
-      <div style="font-size:40px">🌱</div>
-      <h3>Beginner</h3>
-      <p>Discover the Dranyen, its parts and strings.</p>
-      <button onclick="alert('Beginner lessons coming soon!')">Explore</button>
-    </div>
-    <div class="card">
-      <div style="font-size:40px">🎼</div>
-      <h3>Intermediate</h3>
-      <p>Learn notes, rhythm and simple melodies.</p>
-      <button onclick="alert('Intermediate lessons coming soon!')">Explore</button>
-    </div>
-    <div class="card">
-      <div style="font-size:40px">🏆</div>
-      <h3>Advanced</h3>
-      <p>Practise traditional Tibetan songs.</p>
-      <button onclick="alert('Advanced lessons coming soon!')">Explore</button>
-    </div>
-  </div>
+<section>
+<h2>🌱 Your Learning Journey</h2>
+<div class="cards">
+<div class="card">
+<h3>Beginner</h3>
+<p>Discover the Dranyen and learn its parts.</p>
+<button onclick="lesson('Beginner')">Start lesson</button>
+</div>
+<div class="card">
+<h3>Intermediate</h3>
+<p>Practise notes, rhythm and melodies.</p>
+<button onclick="lesson('Intermediate')">Start lesson</button>
+</div>
+<div class="card">
+<h3>Advanced</h3>
+<p>Learn traditional Tibetan songs.</p>
+<button onclick="lesson('Advanced')">Start lesson</button>
+</div>
+</div>
+<p id="lessonMessage"></p>
 </section>
 
 <footer>
-  <h3>Keep Tibetan Music Alive ❤️</h3>
-  <p>Passing our musical heritage to the next generation.</p>
-  <small>Tibetan Dranyen Academy</small>
+<h3>Keep Tibetan Music Alive ❤️</h3>
+<p>Passing our heritage to the next generation.</p>
 </footer>
 
 <script>
-function playNote(frequency) {
-  const audio = new (window.AudioContext || window.webkitAudioContext)();
-  const oscillator = audio.createOscillator();
-  const gain = audio.createGain();
-  oscillator.type = "triangle";
-  oscillator.frequency.value = frequency;
-  gain.gain.setValueAtTime(0.25,audio.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001,audio.currentTime+0.8);
-  oscillator.connect(gain);
-  gain.connect(audio.destination);
-  oscillator.start();
-  oscillator.stop(audio.currentTime+0.8);
-  oscillator.onended = () => audio.close();
+let audioContext;
+
+async function play(freq,index){
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio) throw new Error("Audio unavailable");
+  if(!audioContext) audioContext=new Audio();
+  if(audioContext.state==="suspended") await audioContext.resume();
+
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type="triangle";
+  osc.frequency.value=freq;
+  gain.gain.setValueAtTime(0.22,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+   0.001,audioContext.currentTime+1
+  );
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start();
+  osc.stop(audioContext.currentTime+1);
+
+  document.getElementById("message").textContent=
+   "Playing demonstration string "+(index+1);
+
+  document.querySelectorAll(".string").forEach((s,i)=>{
+   s.classList.toggle("playing",i===index);
+  });
+  setTimeout(()=>{
+   document.querySelectorAll(".string").forEach(s=>s.classList.remove("playing"));
+  },300);
+ }catch(e){
+  document.getElementById("message").textContent=
+   "Please tap again to enable sound.";
+ }
 }
 
-function setLanguage(language) {
-  const welcome = document.getElementById("welcome");
-  const intro = document.getElementById("intro");
-  if(language === "en") {
-    welcome.textContent = "Discover the Magic of Dranyen!";
-    intro.textContent = "Learn the beautiful traditional Tibetan instrument step by step. Start your musical journey today!";
-  } else if(language === "bo") {
-    welcome.textContent = "སྒྲ་སྙན་སློབ་སྦྱོང་བྱེད་འགོ་ཚུགས།";
-    intro.textContent = "བོད་ཀྱི་སྲོལ་རྒྱུན་རོལ་ཆ་སྒྲ་སྙན་སློབ་སྦྱོང་བྱེད།";
-  } else {
-    welcome.textContent = "Dranyen la slob jong gyé!";
-    intro.textContent = "Learn the beautiful traditional Tibetan instrument step by step.";
-  }
+function lesson(level){
+ document.getElementById("lessonMessage").textContent=
+ "Welcome to the "+level+" course! Lessons coming soon.";
+}
+
+function language(lang){
+ const w=document.getElementById("welcome");
+ const intro=document.getElementById("intro");
+ if(lang==="en"){
+  w.textContent="Discover the Dranyen!";
+  intro.textContent="Learn the beautiful traditional Tibetan instrument step by step.";
+ }else if(lang==="bo"){
+  w.textContent="སྒྲ་སྙན་སློབ་སྦྱོང་བྱེད་འགོ་ཚུགས།";
+  intro.textContent="བོད་ཀྱི་སྲོལ་རྒྱུན་རོལ་ཆ་སྒྲ་སྙན་སློབ་སྦྱོང་བྱེད།";
+ }else{
+  w.textContent="Dranyen la slob jong gyé!";
+  intro.textContent="Learn the beautiful traditional Tibetan instrument step by step.";
+ }
 }
 </script>
-
 </body>
 </html>
