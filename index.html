@@ -8,74 +8,63 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#fff8ed;color:#38251c;
- font-family:Arial,sans-serif
+ margin:0;background:#fff7e9;color:#39251b;
+ font-family:Arial,sans-serif;
 }
 header{
- background:#762c26;color:white;text-align:center;
- padding:24px 12px
+ background:#762c26;color:white;
+ text-align:center;padding:22px;
 }
-header h1{margin:5px;font-size:26px}
-nav{
- display:flex;justify-content:center;gap:10px;
- flex-wrap:wrap;padding:14px;background:#f0dfc3
+header h1{margin:8px 0}
+main{padding:20px 12px;text-align:center}
+.instrument{
+ max-width:480px;margin:20px auto;
+ padding:20px 12px 25px;
+ background:linear-gradient(120deg,#68351d,#bd8243,#75401f);
+ border:5px solid #d5ae70;
+ border-radius:24px;
+ box-shadow:0 10px 25px #4c2b1855;
 }
+.instrument h2{color:#fff3d5}
+.dranyen{
+ position:relative;
+ width:100%;
+ max-width:350px;
+ margin:auto;
+}
+svg{width:100%;height:auto;overflow:visible}
+.string{
+ stroke:#f8df9e;
+ stroke-width:2.2;
+ cursor:pointer;
+ transition:stroke-width .15s;
+}
+.string.active{
+ stroke:#fff;
+ stroke-width:5;
+ filter:drop-shadow(0 0 5px white);
+}
+.string-number{
+ fill:white;font-size:13px;font-weight:bold;
+}
+.controls{margin:18px auto;display:flex;
+ flex-wrap:wrap;justify-content:center;gap:9px}
 button{
  border:0;border-radius:10px;padding:12px 17px;
- background:#9b4832;color:white;font-size:15px;
- cursor:pointer
+ background:#97452f;color:white;font-size:15px;
+ cursor:pointer;
 }
-.hero{text-align:center;padding:28px 15px}
-.hero h2{font-size:28px}
-section{padding:24px 15px;text-align:center}
-.instrument{
- max-width:420px;margin:20px auto;
- padding:22px 12px;border-radius:24px;
- background:linear-gradient(120deg,#7b3e20,#c18a48,#79401f);
- box-shadow:0 8px 20px #54331b55;
+button:active{transform:scale(.96)}
+#status{color:#fff1c8;font-weight:bold;min-height:24px}
+.info{
+ max-width:500px;margin:25px auto;
+ padding:18px;background:white;border-radius:15px;
+ box-shadow:0 3px 12px #00000012;
 }
-.instrument h3{color:white;margin-top:0}
-.neck{
- width:82%;margin:auto;background:#452619;
- border:5px solid #d5a45e;border-radius:12px;
- padding:15px 5px
-}
-.strings{
- display:flex;justify-content:space-around;
- height:170px;gap:5px
-}
-.string{
- flex:1;min-width:0;padding:0;
- border-radius:4px;
- background:linear-gradient(90deg,#c5a36b,#fff0c7,#b48b51);
- color:#38251c;font-weight:bold;
- border:1px solid #6c4a27;
- transition:.15s
-}
-.string:active,.string.playing{
- background:#fff1a1;transform:scale(1.06);
- box-shadow:0 0 15px #fff4b0
-}
-.bodyshape{
- width:210px;height:135px;margin:12px auto 0;
- border:7px solid #d5a45e;border-radius:48% 48% 42% 42%;
- background:radial-gradient(ellipse,#e5b66d,#793e22);
- display:flex;align-items:center;justify-content:center;
- color:white;font-size:35px
-}
-.cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:14px;max-width:850px;margin:auto
-}
-.card{
- background:white;border-radius:14px;padding:20px;
- box-shadow:0 3px 12px #00000012
-}
-.card h3{color:#873a2e}
 footer{
- background:#762c26;color:white;text-align:center;padding:25px
+ background:#762c26;color:white;padding:25px;
+ text-align:center;margin-top:30px;
 }
-#message{font-weight:bold;color:#873a2e;min-height:24px}
 </style>
 </head>
 <body>
@@ -87,64 +76,126 @@ footer{
 <p>སྒྲ་སྙན།</p>
 </header>
 
-<nav>
-<button onclick="language('en')">English</button>
-<button onclick="language('bo')">བོད་ཡིག</button>
-<button onclick="language('tr')">Transliteration</button>
-</nav>
-
-<div class="hero">
-<h2 id="welcome">Discover the Dranyen!</h2>
-<p id="intro">Learn the beautiful traditional Tibetan instrument step by step.</p>
-<button onclick="document.getElementById('classroom').scrollIntoView({behavior:'smooth'})">
-Start playing 🎵
-</button>
-</div>
-
-<section id="classroom">
-<h2>🎸 Your Virtual Dranyen</h2>
-<p>Touch any string to hear a demonstration note.</p>
+<main>
+<h2>Meet Your Dranyen</h2>
+<p>Touch one of the six strings to play!</p>
 
 <div class="instrument">
-<h3>སྒྲ་སྙན། DRANYEN</h3>
-<div class="neck">
-<div class="strings">
-<button class="string" onclick="play(196,0)">1</button>
-<button class="string" onclick="play(220,1)">2</button>
-<button class="string" onclick="play(262,2)">3</button>
-<button class="string" onclick="play(294,3)">4</button>
-<button class="string" onclick="play(330,4)">5</button>
-<button class="string" onclick="play(392,5)">6</button>
-</div>
-</div>
-<div class="bodyshape">✺</div>
+<h2>སྒྲ་སྙན།</h2>
+
+<div class="dranyen">
+<svg viewBox="0 0 350 650"
+ xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+ <linearGradient id="wood" x2="1" y2="1">
+  <stop stop-color="#e4b66d"/>
+  <stop offset=".5" stop-color="#8b4c25"/>
+  <stop offset="1" stop-color="#4d2919"/>
+ </linearGradient>
+ <radialGradient id="body">
+  <stop stop-color="#dba45c"/>
+  <stop offset=".7" stop-color="#985125"/>
+  <stop offset="1" stop-color="#4d2819"/>
+ </radialGradient>
+</defs>
+
+<!-- Carved traditional-style head -->
+<path d="M143 105
+ C105 90 90 54 110 30
+ C130 8 151 28 150 52
+ C166 16 201 19 208 46
+ C219 73 193 91 181 105
+ L181 142 L143 142 Z"
+ fill="url(#wood)" stroke="#e8c17b" stroke-width="4"/>
+
+<circle cx="132" cy="61" r="5" fill="#f1d28c"/>
+<circle cx="184" cy="61" r="5" fill="#f1d28c"/>
+
+<!-- Pegs -->
+<g fill="#e6c17c" stroke="#4b2918" stroke-width="3">
+ <circle cx="120" cy="115" r="10"/>
+ <circle cx="205" cy="115" r="10"/>
+ <circle cx="120" cy="142" r="10"/>
+ <circle cx="205" cy="142" r="10"/>
+ <circle cx="120" cy="169" r="10"/>
+ <circle cx="205" cy="169" r="10"/>
+</g>
+
+<!-- Long wooden neck -->
+<path d="M143 120 L143 455
+ Q175 470 207 455 L207 120 Z"
+ fill="url(#wood)" stroke="#e8c17b" stroke-width="4"/>
+
+<!-- Fingerboard -->
+<path d="M150 145 L150 445 L200 445 L200 145 Z"
+ fill="#382218"/>
+
+<!-- Frets -->
+<g stroke="#d7b477" stroke-width="2">
+ <path d="M150 205 H200"/>
+ <path d="M150 255 H200"/>
+ <path d="M150 305 H200"/>
+ <path d="M150 355 H200"/>
+ <path d="M150 405 H200"/>
+</g>
+
+<!-- Soundbox -->
+<ellipse cx="175" cy="520" rx="112" ry="105"
+ fill="url(#body)" stroke="#e8c17b" stroke-width="7"/>
+
+<ellipse cx="175" cy="520" rx="67" ry="65"
+ fill="#4c2819" stroke="#d5a45e" stroke-width="5"/>
+
+<circle cx="175" cy="520" r="40"
+ fill="#9b572a" stroke="#e7bf78" stroke-width="3"/>
+
+<path d="M150 520 Q175 490 200 520 Q175 550 150 520"
+ fill="none" stroke="#e7bf78" stroke-width="3"/>
+
+<!-- Bridge -->
+<path d="M135 432 Q175 417 215 432
+ L211 450 Q175 438 139 450 Z"
+ fill="#e7c080"/>
+
+<!-- Six interactive strings -->
+<g id="strings">
+ <line class="string" data-note="1" x1="154" y1="100" x2="145" y2="435"/>
+ <line class="string" data-note="2" x1="162" y1="100" x2="157" y2="435"/>
+ <line class="string" data-note="3" x1="170" y1="100" x2="169" y2="435"/>
+ <line class="string" data-note="4" x1="180" y1="100" x2="181" y2="435"/>
+ <line class="string" data-note="5" x1="188" y1="100" x2="193" y2="435"/>
+ <line class="string" data-note="6" x1="196" y1="100" x2="205" y2="435"/>
+</g>
+</svg>
 </div>
 
-<p id="message">Choose a string to begin!</p>
-<p><small>These are demonstration tones, not verified traditional Dranyen tuning.</small></p>
-</section>
+<p id="status">Choose a string to begin!</p>
 
-<section>
-<h2>🌱 Your Learning Journey</h2>
-<div class="cards">
-<div class="card">
-<h3>Beginner</h3>
-<p>Discover the Dranyen and learn its parts.</p>
-<button onclick="lesson('Beginner')">Start lesson</button>
+<div class="controls">
+<button onclick="play(196,1)">String 1</button>
+<button onclick="play(220,2)">String 2</button>
+<button onclick="play(262,3)">String 3</button>
+<button onclick="play(294,4)">String 4</button>
+<button onclick="play(330,5)">String 5</button>
+<button onclick="play(392,6)">String 6</button>
 </div>
-<div class="card">
-<h3>Intermediate</h3>
-<p>Practise notes, rhythm and melodies.</p>
-<button onclick="lesson('Intermediate')">Start lesson</button>
+
 </div>
-<div class="card">
-<h3>Advanced</h3>
-<p>Learn traditional Tibetan songs.</p>
-<button onclick="lesson('Advanced')">Start lesson</button>
+
+<div class="info">
+<h3>🎵 Your first practice</h3>
+<p>Try playing strings in this order:</p>
+<h2>1 → 2 → 3 → 4 → 5 → 6</h2>
+<p>Listen carefully to how each note changes.</p>
 </div>
+
+<div class="info">
+<h3>🌱 Remember</h3>
+<p>A Dranyen is a traditional Tibetan string instrument. We will gradually learn its real tuning, playing techniques and traditional songs.</p>
 </div>
-<p id="lessonMessage"></p>
-</section>
+
+</main>
 
 <footer>
 <h3>Keep Tibetan Music Alive ❤️</h3>
@@ -152,62 +203,56 @@ Start playing 🎵
 </footer>
 
 <script>
-let audioContext;
+let audio;
 
-async function play(freq,index){
+async function play(freq,num){
  try{
-  const Audio=window.AudioContext||window.webkitAudioContext;
-  if(!Audio) throw new Error("Audio unavailable");
-  if(!audioContext) audioContext=new Audio();
-  if(audioContext.state==="suspended") await audioContext.resume();
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!audio) audio=new AC();
+  if(audio.state==="suspended") await audio.resume();
 
-  const osc=audioContext.createOscillator();
-  const gain=audioContext.createGain();
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+
   osc.type="triangle";
   osc.frequency.value=freq;
-  gain.gain.setValueAtTime(0.22,audioContext.currentTime);
+
+  gain.gain.setValueAtTime(.2,audio.currentTime);
   gain.gain.exponentialRampToValueAtTime(
-   0.001,audioContext.currentTime+1
+   .001,audio.currentTime+1
   );
+
   osc.connect(gain);
-  gain.connect(audioContext.destination);
+  gain.connect(audio.destination);
   osc.start();
-  osc.stop(audioContext.currentTime+1);
+  osc.stop(audio.currentTime+1);
 
-  document.getElementById("message").textContent=
-   "Playing demonstration string "+(index+1);
+  document.getElementById("status").textContent=
+   "Playing string "+num+" 🎵";
 
-  document.querySelectorAll(".string").forEach((s,i)=>{
-   s.classList.toggle("playing",i===index);
+  document.querySelectorAll(".string").forEach(s=>{
+   s.classList.toggle("active",
+    Number(s.dataset.note)===num);
   });
+
   setTimeout(()=>{
-   document.querySelectorAll(".string").forEach(s=>s.classList.remove("playing"));
-  },300);
+   document.querySelectorAll(".string")
+    .forEach(s=>s.classList.remove("active"));
+  },400);
+
  }catch(e){
-  document.getElementById("message").textContent=
-   "Please tap again to enable sound.";
+  document.getElementById("status").textContent=
+   "Tap again to enable sound.";
  }
 }
 
-function lesson(level){
- document.getElementById("lessonMessage").textContent=
- "Welcome to the "+level+" course! Lessons coming soon.";
-}
-
-function language(lang){
- const w=document.getElementById("welcome");
- const intro=document.getElementById("intro");
- if(lang==="en"){
-  w.textContent="Discover the Dranyen!";
-  intro.textContent="Learn the beautiful traditional Tibetan instrument step by step.";
- }else if(lang==="bo"){
-  w.textContent="སྒྲ་སྙན་སློབ་སྦྱོང་བྱེད་འགོ་ཚུགས།";
-  intro.textContent="བོད་ཀྱི་སྲོལ་རྒྱུན་རོལ་ཆ་སྒྲ་སྙན་སློབ་སྦྱོང་བྱེད།";
- }else{
-  w.textContent="Dranyen la slob jong gyé!";
-  intro.textContent="Learn the beautiful traditional Tibetan instrument step by step.";
- }
-}
+document.querySelectorAll(".string").forEach(s=>{
+ s.addEventListener("click",()=>{
+  const notes=[196,220,262,294,330,392];
+  const num=Number(s.dataset.note);
+  play(notes[num-1],num);
+ });
+});
 </script>
 </body>
 </html>
