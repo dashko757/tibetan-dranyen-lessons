@@ -40,9 +40,15 @@ svg{width:100%;height:auto;overflow:visible}
  transition:stroke-width .15s;
 }
 .string.active{
- stroke:#fff;
- stroke-width:5;
- filter:drop-shadow(0 0 5px white);
+ stroke:#fff3b0;
+ stroke-width:4;
+ filter:drop-shadow(0 0 7px white);
+ animation:pluck .12s ease-in-out infinite alternate;
+}
+
+@keyframes pluck{
+ from{transform:translateX(-2px)}
+ to{transform:translateX(2px)}
 }
 .string-number{
  fill:white;font-size:13px;font-weight:bold;
