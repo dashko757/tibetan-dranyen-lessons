@@ -251,14 +251,18 @@ footer{
 
 let audio;
 
+
+<script>
+let audio = null;
+
 async function playPair(freq,note){
  try{
   const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) throw new Error("Audio not supported");
 
   if(!audio) audio = new AC();
   if(audio.state === "suspended") await audio.resume();
 
-  // Play both strings together
   for(let i=0;i<2;i++){
    const osc = audio.createOscillator();
    const gain = audio.createGain();
@@ -273,7 +277,6 @@ async function playPair(freq,note){
 
    osc.connect(gain);
    gain.connect(audio.destination);
-
    osc.start();
    osc.stop(audio.currentTime+1.2);
   }
@@ -295,7 +298,7 @@ async function playPair(freq,note){
  }catch(error){
   console.log(error);
   document.getElementById("status").textContent =
-   "Please tap again to enable sound.";
+   "Sound error. Please try again.";
  }
 }
 
@@ -305,3 +308,4 @@ document.querySelectorAll(".string-pair").forEach(pair=>{
   playPair(notes[pair.dataset.note],pair.dataset.note);
  });
 });
+</script>
