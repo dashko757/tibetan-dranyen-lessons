@@ -182,14 +182,13 @@ footer{
 
 <p id="status">Choose a string to begin!</p>
 
+
 <div class="controls">
-<button onclick="play(196,1)">String 1</button>
-<button onclick="play(220,2)">String 2</button>
-<button onclick="play(262,3)">String 3</button>
-<button onclick="play(294,4)">String 4</button>
-<button onclick="play(330,5)">String 5</button>
-<button onclick="play(392,6)">String 6</button>
+ <button onclick="playPair(196,'LA')">LA 🎵</button>
+ <button onclick="playPair(262,'RE')">RE 🎵</button>
+ <button onclick="playPair(330,'SO')">SO 🎵</button>
 </div>
+
 
 </div>
 
@@ -215,40 +214,44 @@ footer{
 <script>
 let audio;
 
-async function play(freq,num){
+async function playPair(freq,note){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!audio) audio=new AC();
   if(audio.state==="suspended") await audio.resume();
 
-  const osc=audio.createOscillator();
-  const gain=audio.createGain();
+  // Both strings in the pair sound together
+  for(let i=0;i<2;i++){
+   const osc=audio.createOscillator();
+   const gain=audio.createGain();
 
-  osc.type="triangle";
-  osc.frequency.value=freq;
+   osc.type="triangle";
+   osc.frequency.value=freq;
 
-  gain.gain.setValueAtTime(.2,audio.currentTime);
-  gain.gain.exponentialRampToValueAtTime(
-   .001,audio.currentTime+1
-  );
+   gain.gain.setValueAtTime(.10,audio.currentTime);
+   gain.gain.exponentialRampToValueAtTime(
+    .001,audio.currentTime+1
+   );
 
-  osc.connect(gain);
-  gain.connect(audio.destination);
-  osc.start();
-  osc.stop(audio.currentTime+1);
+   osc.connect(gain);
+   gain.connect(audio.destination);
+   osc.start();
+   osc.stop(audio.currentTime+1);
+  }
 
   document.getElementById("status").textContent=
-   "Playing string "+num+" 🎵";
+   "Playing "+note+" — both strings together 🎵";
 
-  document.querySelectorAll(".string").forEach(s=>{
-   s.classList.toggle("active",
-    Number(s.dataset.note)===num);
+  document.querySelectorAll(".string-pair").forEach(pair=>{
+   pair.querySelectorAll(".string").forEach(s=>{
+    s.classList.toggle("active",pair.dataset.note===note);
+   });
   });
 
   setTimeout(()=>{
    document.querySelectorAll(".string")
     .forEach(s=>s.classList.remove("active"));
-  },400);
+  },700);
 
  }catch(e){
   document.getElementById("status").textContent=
@@ -256,11 +259,10 @@ async function play(freq,num){
  }
 }
 
-document.querySelectorAll(".string").forEach(s=>{
- s.addEventListener("click",()=>{
-  const notes=[196,220,262,294,330,392];
-  const num=Number(s.dataset.note);
-  play(notes[num-1],num);
+document.querySelectorAll(".string-pair").forEach(pair=>{
+ pair.addEventListener("click",()=>{
+  const notes={LA:196,RE:262,SO:330};
+  playPair(notes[pair.dataset.note],pair.dataset.note);
  });
 });
 </script>
